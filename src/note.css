@@ -1,0 +1,248 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body {
+  width: 100%; height: 100%;
+  background: transparent !important;
+  overflow: hidden;
+  user-select: none;
+  font-family: "Segoe UI", "Microsoft YaHei", -apple-system, sans-serif;
+}
+
+/* 閳光偓閳光偓 CSS 閸欐﹢鍣洪敍鍫ヮ杹閼?+ 闁繑妲戞惔锔肩礉閻?JS 閹貉冨煑閿?閳光偓閳光偓 */
+:root {
+  --cr: 253; --cg: 231; --cb: 76;
+  --no: 0.22; --to: 0.32;
+}
+
+#note {
+  position: relative;
+  width: 100%; height: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  background: rgba(var(--cr), var(--cg), var(--cb), var(--no));
+  box-shadow:
+    0 2px 20px rgba(0,0,0,0.18),
+    0 0 0 1px rgba(255,255,255,0.15) inset;
+}
+
+#titlebar {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 32px;
+  min-height: 32px;
+  padding: 0 2px 0 6px;
+  -webkit-app-region: drag;
+  cursor: grab;
+  border-bottom: 1px solid rgba(0,0,0,0.08);
+  background: rgba(var(--cr), var(--cg), var(--cb), var(--to));
+}
+#titlebar:active { cursor: grabbing; }
+
+#drag-region { flex: 1; height: 100%; -webkit-app-region: drag; }
+
+/* 閳光偓閳光偓 閺嶅洭顣介弽蹇斿瘻闁?閳光偓閳光偓 */
+.title-btn {
+  -webkit-app-region: no-drag;
+  width: 28px; height: 28px;
+  border: none; border-radius: 4px;
+  background: transparent;
+  color: rgba(0,0,0,0.45);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.12s, color 0.12s;
+  flex-shrink: 0;
+}
+.title-btn:hover { background: rgba(0,0,0,0.08); color: rgba(0,0,0,0.75); }
+.title-btn:active { background: rgba(0,0,0,0.15); }
+
+#btn-pin.pinned { color: rgba(0,0,0,0.75); }
+
+/* 閳光偓閳光偓 閼挎粌宕?閳光偓閳光偓 */
+#menu-wrapper { position: relative; -webkit-app-region: no-drag; }
+
+#menu-dropdown {
+  position: absolute;
+  top: 34px; right: 0;
+  min-width: 200px;
+  padding: 6px 0;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.96);
+  box-shadow: 0 4px 24px rgba(0,0,0,0.16), 0 0 0 1px rgba(0,0,0,0.06);
+  z-index: 200;
+  opacity: 0;
+  transform: translateY(-4px) scale(0.97);
+  transition: opacity 0.18s ease, transform 0.18s ease;
+  pointer-events: none;
+}
+#menu-dropdown.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: all;
+}
+
+.menu-section { padding: 4px 14px; }
+
+.menu-section-title {
+  font-size: 11px; font-weight: 600;
+  color: rgba(0,0,0,0.45);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 6px; padding: 4px 0;
+}
+
+#color-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+
+.color-swatch {
+  width: 28px; height: 28px;
+  border-radius: 50%;
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: transform 0.15s, border-color 0.15s;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.20);
+}
+.color-swatch:hover { transform: scale(1.25); border-color: rgba(255,255,255,0.6); }
+.color-swatch.active {
+  border-color: #fff;
+  box-shadow: 0 0 0 2px rgba(0,0,0,0.3), 0 1px 3px rgba(0,0,0,0.2);
+  transform: scale(1.1);
+}
+
+/* 閳光偓閳光偓 闁繑妲戞惔锔界拨閺?閳光偓閳光偓 */
+#opacity-row {
+  display: flex; align-items: center; gap: 8px;
+  padding: 2px 0 4px;
+}
+
+#opacity-slider {
+  -webkit-appearance: none;
+  flex: 1;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(0,0,0,0.12);
+  outline: none;
+  cursor: pointer;
+}
+#opacity-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 14px; height: 14px;
+  border-radius: 50%;
+  background: #555;
+  cursor: pointer;
+  border: 2px solid #fff;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.25);
+  transition: transform 0.12s;
+}
+#opacity-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+#opacity-slider::-webkit-slider-thumb:active {
+  transform: scale(1.05);
+}
+
+#opacity-value {
+  font-size: 12px;
+  color: rgba(0,0,0,0.55);
+  min-width: 32px; text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.menu-divider { height: 1px; background: rgba(0,0,0,0.08); margin: 4px 0; }
+
+.menu-action {
+  display: flex; align-items: center; gap: 8px;
+  width: 100%; padding: 8px 14px;
+  border: none; background: transparent;
+  font-size: 13px; color: rgba(0,0,0,0.75);
+  cursor: pointer; transition: background 0.12s;
+  font-family: inherit;
+}
+.menu-action:hover { background: rgba(0,0,0,0.06); }
+
+/* 閳光偓閳光偓 閺嶇厧绱″銉ュ徔閺?閳光偓閳光偓 */
+#toolbar {
+  display: flex; align-items: center;
+  height: 34px; min-height: 34px;
+  padding: 0 6px; gap: 1px;
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+  -webkit-app-region: no-drag;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scrollbar-width: none;
+}
+#toolbar::-webkit-scrollbar { display: none; }
+
+.toolbar-btn {
+  width: 28px; height: 26px;
+  border: none; border-radius: 4px;
+  background: transparent;
+  color: rgba(0,0,0,0.55);
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.12s, color 0.12s;
+  font-size: 13px; font-family: "Segoe UI", sans-serif;
+  flex-shrink: 0;
+}
+.toolbar-btn:hover { background: rgba(0,0,0,0.07); color: rgba(0,0,0,0.8); }
+.toolbar-btn:active { background: rgba(0,0,0,0.12); }
+.toolbar-btn.active { background: rgba(0,0,0,0.10); color: #000; }
+.toolbar-btn b, .toolbar-btn i, .toolbar-btn u, .toolbar-btn s { font-weight: inherit; font-style: inherit; text-decoration: inherit; }
+
+.toolbar-divider { width: 1px; height: 18px; background: rgba(0,0,0,0.10); margin: 0 4px; flex-shrink: 0; }
+
+#font-color-wrapper { position: relative; -webkit-app-region: no-drag; }
+
+#font-color-picker {
+  position: absolute;
+  bottom: 32px; left: 50%;
+  transform: translateX(-50%) scale(0.95);
+  padding: 6px; border-radius: 8px;
+  background: rgba(255,255,255,0.97);
+  box-shadow: 0 4px 20px rgba(0,0,0,0.18), 0 0 0 1px rgba(0,0,0,0.06);
+  z-index: 300;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.15s, transform 0.15s;
+}
+#font-color-picker.visible { opacity: 1; transform: translateX(-50%) scale(1); pointer-events: all; }
+
+.fc-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 3px; }
+
+.fc-swatch {
+  width: 20px; height: 20px; border-radius: 3px;
+  cursor: pointer; border: 1px solid rgba(0,0,0,0.10);
+  transition: transform 0.1s, border-color 0.1s;
+}
+.fc-swatch:hover { transform: scale(1.3); border-color: rgba(0,0,0,0.3); z-index: 1; }
+
+/* 閳光偓閳光偓 缂傛牞绶崠?閳光偓閳光偓 */
+#content {
+  flex: 1;
+  padding: 10px 14px 14px;
+  font-size: 14px; line-height: 1.6;
+  color: rgba(0,0,0,0.85);
+  outline: none; overflow-y: auto;
+  word-wrap: break-word; white-space: pre-wrap;
+  -webkit-app-region: no-drag; cursor: text;
+  min-height: 60px;
+}
+
+#content:empty::before { content: "闁款喖鍙嗗☉鍫熶紖"; color: rgba(0,0,0,0.28); pointer-events: none; }
+
+#content ul, #content ol {
+  padding-left: 24px;
+  margin: 4px 0;
+}
+#content li {
+  margin: 2px 0;
+  line-height: 1.6;
+}
+
+#content::-webkit-scrollbar { width: 3px; }
+
+#content::-webkit-scrollbar-track { background: transparent; }
+
+#content::-webkit-scrollbar-thumb { background: rgba(0,0,0,0.10); border-radius: 2px; }

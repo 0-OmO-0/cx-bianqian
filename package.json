@@ -1,0 +1,12 @@
+﻿{
+  "name": "cx-bianqian",
+  "version": "1.0.0",
+  "description": "透明置顶便笺 - 类似微软 Sticky Notes",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron ."
+  },
+  "devDependencies": {
+    "electron": "^33.0.0"
+  }
+}
