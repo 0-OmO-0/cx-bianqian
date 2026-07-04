@@ -12,3 +12,6 @@ fix*.js
 gen-*.js
 v.js
 test*.html
+ 
+.mygit/ 
+Bianqian.ps1 
